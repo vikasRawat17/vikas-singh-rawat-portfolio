@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude code skills (local tooling, not part of the website)
+.claude/skills/
+
+# local resume / scratch data
+resume-data.md
