@@ -67,7 +67,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body>
-        <a className="skip-link" href="#about">
+        <a className="skip-link" href="#main-content">
           Skip to content
         </a>
         {children}

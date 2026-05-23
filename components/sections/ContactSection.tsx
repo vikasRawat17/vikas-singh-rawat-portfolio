@@ -27,8 +27,10 @@ const CONTACT_LINKS = [
 
 export function ContactSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const [success, setSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
 
   const {
     register,
@@ -61,7 +63,13 @@ export function ContactSection() {
     return () => ctx.revert();
   }, [reduced]);
 
+  // Move focus to the confirmation so screen-reader / keyboard users are notified
+  useEffect(() => {
+    if (success) successRef.current?.focus();
+  }, [success]);
+
   const onSubmit = async (data: FormData) => {
+    setSubmitError(false);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -69,8 +77,9 @@ export function ContactSection() {
         body: JSON.stringify(data),
       });
       if (res.ok) setSuccess(true);
+      else setSubmitError(true);
     } catch {
-      // form stays open on network error
+      setSubmitError(true);
     }
   };
 
@@ -93,14 +102,14 @@ export function ContactSection() {
               09 / Contact
             </div>
 
-            <h3
+            <h2
               className="reveal font-display font-bold leading-[1.05] tracking-[-0.03em] mb-5"
               style={{ fontSize: "clamp(36px, 5vw, 56px)" }}
             >
               Let&apos;s{" "}
               <em className="gradient-text italic font-semibold">work</em>{" "}
               together.
-            </h3>
+            </h2>
 
             <p
               className="reveal text-muted text-[17px] mb-8 max-w-[440px] leading-[1.55]"
@@ -150,7 +159,12 @@ export function ContactSection() {
             }}
           >
             {success ? (
-              <div className="text-center py-8">
+              <div
+                ref={successRef}
+                tabIndex={-1}
+                role="status"
+                className="text-center py-8 outline-none"
+              >
                 <div
                   className="w-14 h-14 mx-auto mb-5 rounded-full flex items-center justify-center"
                   style={{
@@ -183,6 +197,8 @@ export function ContactSection() {
                     {...register("name")}
                     id="f-name"
                     type="text"
+                    autoComplete="name"
+                    aria-invalid={errors.name ? "true" : undefined}
                     placeholder="Your name"
                     className={cn("field-input", errors.name && "!border-[#ff5e7a]")}
                   />
@@ -193,6 +209,9 @@ export function ContactSection() {
                     {...register("email")}
                     id="f-email"
                     type="email"
+                    autoComplete="email"
+                    inputMode="email"
+                    aria-invalid={errors.email ? "true" : undefined}
                     placeholder="you@company.com"
                     className={cn("field-input", errors.email && "!border-[#ff5e7a]")}
                   />
@@ -202,10 +221,32 @@ export function ContactSection() {
                   <textarea
                     {...register("message")}
                     id="f-message"
+                    aria-invalid={errors.message ? "true" : undefined}
                     placeholder="A role you're hiring for, a product you're building, a problem you can't shake…"
                     className={cn("field-input resize-y min-h-[120px]", errors.message && "!border-[#ff5e7a]")}
                   />
                 </Field>
+
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="mb-4 px-4 py-3 rounded-xl font-mono text-[12px] leading-[1.5]"
+                    style={{
+                      color: "#ff5e7a",
+                      background: "rgba(255,94,122,0.08)",
+                      border: "1px solid rgba(255,94,122,0.3)",
+                    }}
+                  >
+                    Something went wrong sending that. Email me directly at{" "}
+                    <a
+                      href={`mailto:${SOCIAL_LINKS.email}`}
+                      className="underline underline-offset-2 hover:text-fg"
+                    >
+                      {SOCIAL_LINKS.email}
+                    </a>{" "}
+                    and I&apos;ll get back to you.
+                  </div>
+                )}
 
                 <button
                   type="submit"
@@ -276,7 +317,11 @@ function Field({
       </label>
       {children}
       {error && (
-        <span className="block font-mono text-[11px] mt-1.5" style={{ color: "#ff5e7a" }}>
+        <span
+          role="alert"
+          className="block font-mono text-[11px] mt-1.5"
+          style={{ color: "#ff5e7a" }}
+        >
           {error}
         </span>
       )}

@@ -85,7 +85,7 @@ export function StackSection() {
                 style={{ borderBottom: "1px solid var(--border)" }}
               >
                 <span>
-                  <span style={{ color: "#E11D74" }}>●</span>
+                  <span aria-hidden="true" style={{ color: "#E11D74" }}>●</span>
                   {"  "}
                   {cat.title}
                 </span>

@@ -169,7 +169,7 @@ export function WorkSection() {
                       border: "1px solid var(--border)",
                     }}
                   >
-                    <span style={{ color: "#4ade80" }}>●</span>
+                    <span aria-hidden="true" style={{ color: "#4ade80" }}>●</span>
                     <span className="truncate">
                       {project.url?.replace(/^https?:\/\//, "") ??
                         project.landing?.replace(/^https?:\/\//, "") ??

@@ -208,7 +208,7 @@ export function HeroSection() {
                 }}
               />
               <style>{`@keyframes pulse{50%{opacity:0.5}}`}</style>
-              <span>Open to senior / mid full-stack roles · 2026</span>
+              <span> Mid full-stack roles · 2026</span>
             </div>
 
             {/* Name — char split */}
@@ -381,22 +381,38 @@ export function HeroSection() {
                 return (
                   <span
                     key={i}
-                    className="absolute font-mono text-[10px] tracking-[0.1em] uppercase px-2.5 py-1 rounded-pill whitespace-nowrap"
+                    className="absolute"
                     style={{
                       top: `${cy}%`,
                       left: `${cx}%`,
                       transform: "translate(-50%, -50%)",
-                      background: "rgba(8,8,12,0.7)",
-                      border: `1px solid ${b.color}40`,
-                      color: b.color,
-                      backdropFilter: "blur(6px)",
-                      boxShadow: `0 4px 16px ${b.color}25`,
-                      animation: reduced
-                        ? "none"
-                        : `floatBadge ${b.duration}s ease-in-out ${b.delay}s infinite`,
                     }}
                   >
-                    {b.label}
+                    {/* Counter-spin cancels the orbit rotation so the label stays upright */}
+                    <span
+                      className="block"
+                      style={{
+                        animation: reduced
+                          ? "none"
+                          : "orbitCounter 36s linear infinite",
+                      }}
+                    >
+                      <span
+                        className="block font-mono text-[10px] tracking-[0.1em] uppercase px-2.5 py-1 rounded-pill whitespace-nowrap"
+                        style={{
+                          background: "rgba(8,8,12,0.7)",
+                          border: `1px solid ${b.color}40`,
+                          color: b.color,
+                          backdropFilter: "blur(6px)",
+                          boxShadow: `0 4px 16px ${b.color}25`,
+                          animation: reduced
+                            ? "none"
+                            : `floatBadge ${b.duration}s ease-in-out ${b.delay}s infinite`,
+                        }}
+                      >
+                        {b.label}
+                      </span>
+                    </span>
                   </span>
                 );
               })}
@@ -405,9 +421,13 @@ export function HeroSection() {
                   from { transform: rotate(0deg); }
                   to   { transform: rotate(360deg); }
                 }
+                @keyframes orbitCounter {
+                  from { transform: rotate(0deg); }
+                  to   { transform: rotate(-360deg); }
+                }
                 @keyframes floatBadge {
-                  0%, 100% { transform: translate(-50%, -50%); }
-                  50%      { transform: translate(-50%, calc(-50% - 8px)); }
+                  0%, 100% { transform: translateY(0); }
+                  50%      { transform: translateY(-8px); }
                 }
               `}</style>
             </div>

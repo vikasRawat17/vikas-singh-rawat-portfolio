@@ -160,7 +160,7 @@ export const SPOTLIGHT: Spotlight = {
   ],
   tags: ["Next.js", "TypeScript", "Tailwind", "Node.js", "MongoDB", "AI"],
   year: "2025 — present",
-  url: "https://app.postmagnet.ai",
+  url: "https://app.postmagnet.co",
   landing: "https://postmagnet.co",
   hero: {
     src: "/projects/postmagnet-dashboard.png",
